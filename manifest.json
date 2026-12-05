@@ -5,7 +5,7 @@
   "description": "Authentic 1978 Taito/Midway Space Invaders Arcade Replica",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#080808",
   "theme_color": "#080808",

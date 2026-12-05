@@ -326,7 +326,7 @@ async function testSeparatePwaIsolation() {
 
     const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'manifest.json'), 'utf-8'));
     assert.strictEqual(manifest.id, '/space-invaders/', 'Space Invaders manifest must have unique id "/space-invaders/"');
-    assert.strictEqual(manifest.display, 'standalone', 'Space Invaders manifest must use standalone display');
+    assert.strictEqual(manifest.display, 'fullscreen', 'Space Invaders manifest must use fullscreen display');
     assert.strictEqual(manifest.scope, './', 'Space Invaders manifest must scope to ./');
     assert(manifest.icons.some(i => i.purpose === 'any') && manifest.icons.some(i => i.purpose === 'maskable'), 'Space Invaders manifest must provide separate any and maskable icons');
 
@@ -341,7 +341,7 @@ async function testSeparatePwaIsolation() {
             clients: { claim: () => {} }
         },
         caches: {
-            keys: () => Promise.resolve(['space-invaders-arcade-v5', 'space-invaders-arcade-v6', 'galaga-arcade-v4']),
+            keys: () => Promise.resolve(['space-invaders-arcade-v6', 'space-invaders-arcade-v7', 'galaga-arcade-v4']),
             delete: (k) => { deletedCaches.push(k); return Promise.resolve(true); }
         },
         Promise
@@ -350,7 +350,7 @@ async function testSeparatePwaIsolation() {
     let waitPromise = null;
     activateHandler({ waitUntil: p => { waitPromise = p; } });
     await waitPromise;
-    assert.deepStrictEqual(deletedCaches, ['space-invaders-arcade-v5'], 'Space Invaders SW must only delete old space-invaders-arcade-* caches and preserve Galaga cache');
+    assert.deepStrictEqual(deletedCaches, ['space-invaders-arcade-v6'], 'Space Invaders SW must only delete old space-invaders-arcade-* caches and preserve Galaga cache');
     console.log('PASS: Space Invaders PWA manifest, SW cache isolation, and storage key isolation verified.');
 }
 
